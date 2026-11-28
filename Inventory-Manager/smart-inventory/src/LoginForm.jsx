@@ -4,6 +4,10 @@ import { useAuth } from "./AuthContext";
 import ForgotPassword from "./ForgotPassword";
 import { API_URL } from "./config";
 
+// Backend wala hi exact regex yahan rakhna (agar special chars alag hon toh update kar lena)
+const PASSWORD_REGEX =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/;
+
 export default function LoginForm() {
     const [isLoginView, setIsLoginView] = useState(true);
     const [isForgotView, setIsForgotView] = useState(false);
@@ -23,6 +27,8 @@ export default function LoginForm() {
     // --- SIGNUP KE ALAG STATE ---
     const [signupUsername, setSignupUsername] = useState("");
     const [signupPassword, setSignupPassword] = useState("");
+    const [passwordError, setPasswordError] = useState("");
+    const [passwordTouched, setPasswordTouched] = useState(false);
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [otp, setOtp] = useState("");
@@ -30,9 +36,32 @@ export default function LoginForm() {
     const navigate = useNavigate();
     const { setAccessToken } = useAuth();
 
+    const validatePassword = (val) => {
+        if (!val) return "Password required hai";
+        if (!PASSWORD_REGEX.test(val)) {
+            return "Min 8 chars, 1 uppercase, 1 lowercase, 1 number & 1 special char (@$!%*?&#) chahiye";
+        }
+        return "";
+    };
+
+    const handleSignupPasswordChange = (e) => {
+        const val = e.target.value;
+        setSignupPassword(val);
+        if (passwordTouched) {
+            setPasswordError(validatePassword(val));
+        }
+    };
+
+    const handleSignupPasswordBlur = () => {
+        setPasswordTouched(true);
+        setPasswordError(validatePassword(signupPassword));
+    };
+
     const clearSignupForm = () => {
         setSignupUsername("");
         setSignupPassword("");
+        setPasswordError("");
+        setPasswordTouched(false);
         setName("");
         setEmail("");
         setOtp("");
@@ -117,56 +146,67 @@ export default function LoginForm() {
     };
 
     const handleSignup = async (e) => {
-    e.preventDefault();
-    if (isSignUp) return;
-    setIsSignUp(true);
-    try {
-        const response = await fetch(`${API_URL}/api/auth/signUp`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: signupUsername, password: signupPassword, name, email, otp }),
-            credentials: 'include'
-        });
-        const data = await response.json();
-        console.log("SIGNUP RESPONSE:", data, "STATUS:", response.status);
+        e.preventDefault();
+        if (isSignUp) return;
 
-        // --- FIX: success ki jagah response.ok check kar ---
-        // Kyunki tera backend "Account Created successfully" bhej raha hai, success:true nahi
-        if (response.ok || data.success || data.message?.includes("successfully") || data.message?.includes("Created")) {
-            
-            // 1. Pehle form ko DOM se hi saaf kar de
-            e.target.reset();
-
-            // 2. Phir saari state saaf kar de
-            setSignupUsername("");
-            setSignupPassword("");
-            setName("");
-            setEmail("");
-            setOtp("");
-            setIsOtpSent(false);
-            setLoginUsername("");
-            setLoginPassword("");
-            setShowPassword(false);
-
-            // 3. Frictionless - alert hata diya, seedha login pe fek do
-            // alert() mat laga, wo hi sab rok raha tha
-            setIsLoginView(true);
-            setFormKey(prev => prev + 1);
-
-            // Optional - chhota sa toast jaisa alert, par baad me
-            setTimeout(() => {
-                alert("Account Created Successfully! Please Login");
-            }, 100);
-
-        } else {
-            alert(data.error || data.message || "Signup failed");
+        // Submit pe bhi regex check (agar user bina blur kiye direct submit kare)
+        const pwdErr = validatePassword(signupPassword);
+        if (pwdErr) {
+            setPasswordTouched(true);
+            setPasswordError(pwdErr);
+            return;
         }
-    } catch (error) {
-        console.error("Signup Crashed", error);
-    } finally {
-        setIsSignUp(false);
-    }
-};
+
+        setIsSignUp(true);
+        try {
+            const response = await fetch(`${API_URL}/api/auth/signUp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: signupUsername, password: signupPassword, name, email, otp }),
+                credentials: 'include'
+            });
+            const data = await response.json();
+            console.log("SIGNUP RESPONSE:", data, "STATUS:", response.status);
+
+            // --- FIX: success ki jagah response.ok check kar ---
+            // Kyunki tera backend "Account Created successfully" bhej raha hai, success:true nahi
+            if (response.ok || data.success || data.message?.includes("successfully") || data.message?.includes("Created")) {
+
+                // 1. Pehle form ko DOM se hi saaf kar de
+                e.target.reset();
+
+                // 2. Phir saari state saaf kar de
+                setSignupUsername("");
+                setSignupPassword("");
+                setPasswordError("");
+                setPasswordTouched(false);
+                setName("");
+                setEmail("");
+                setOtp("");
+                setIsOtpSent(false);
+                setLoginUsername("");
+                setLoginPassword("");
+                setShowPassword(false);
+
+                // 3. Frictionless - alert hata diya, seedha login pe fek do
+                // alert() mat laga, wo hi sab rok raha tha
+                setIsLoginView(true);
+                setFormKey(prev => prev + 1);
+
+                // Optional - chhota sa toast jaisa alert, par baad me
+                setTimeout(() => {
+                    alert("Account Created Successfully! Please Login");
+                }, 100);
+
+            } else {
+                alert(data.error || data.message || "Signup failed");
+            }
+        } catch (error) {
+            console.error("Signup Crashed", error);
+        } finally {
+            setIsSignUp(false);
+        }
+    };
 
     return (
         <div className="min-h-screen lg:h-screen w-full bg-white lg:bg-[#050b1a] text-slate-900 lg:text-white font-sans relative overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row items-center justify-center lg:justify-between px-5 sm:px-6 lg:px-8 xl:px-14 pt-8 pb-6 lg:py-4 gap-6 select-none">
@@ -371,6 +411,7 @@ export default function LoginForm() {
                                             />
                                             <button
                                                 type="button"
+                                                onMouseDown={(e) => e.preventDefault()}
                                                 onClick={() => setShowPassword(!showPassword)}
                                                 className="absolute right-3.5 lg:right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900 lg:hover:text-blue-600 focus:outline-none cursor-pointer"
                                             >
@@ -441,12 +482,18 @@ export default function LoginForm() {
                                                 type={showPassword ? "text" : "password"}
                                                 placeholder="Create strong password"
                                                 value={signupPassword}
-                                                onChange={(e) => setSignupPassword(e.target.value)}
+                                                onChange={handleSignupPasswordChange}
+                                                onBlur={handleSignupPasswordBlur}
                                                 autoComplete="new-password"
-                                                className="w-full px-3.5 py-2.5 lg:px-3 lg:py-1.5 pr-11 lg:pr-10 bg-slate-50 border border-slate-200 rounded-xl lg:rounded-lg text-base lg:text-xs text-slate-800 font-medium focus:outline-none focus:border-slate-900 lg:focus:border-blue-600 focus:bg-white transition-all"
+                                                className={`w-full px-3.5 py-2.5 lg:px-3 lg:py-1.5 pr-11 lg:pr-10 bg-slate-50 border rounded-xl lg:rounded-lg text-base lg:text-xs text-slate-800 font-medium focus:outline-none focus:bg-white transition-all ${
+                                                    passwordError
+                                                        ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                                        : "border-slate-200 focus:border-slate-900 lg:focus:border-blue-600"
+                                                }`}
                                             />
                                             <button
                                                 type="button"
+                                                onMouseDown={(e) => e.preventDefault()}
                                                 onClick={() => setShowPassword(!showPassword)}
                                                 className="absolute right-3.5 lg:right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900 lg:hover:text-blue-600 focus:outline-none cursor-pointer"
                                             >
@@ -457,6 +504,11 @@ export default function LoginForm() {
                                                 )}
                                             </button>
                                         </div>
+                                        {passwordError && (
+                                            <p className="text-[11px] lg:text-[10px] text-red-500 font-semibold mt-1 leading-tight">
+                                                {passwordError}
+                                            </p>
+                                        )}
                                     </div>
 
                                     <div>
