@@ -17,7 +17,7 @@ This is not a tutorial clone. It solves two real problems small shopkeepers deal
   - **30-day pre-expiry alert:** Includes practical AI-generated business tips to clear out slow-moving items.
 - **Multi-model AI fallback:** If the primary AI model times out or returns a `503`/busy error, the cron job automatically falls back across secondary models, and finally to static business tips—so alerts never fail to go out.
 - 
-<img width="722" height="1600" alt="WhatsApp Image 2026-12-01 at 10 07 29 AM" src="https://github.com/user-attachments/assets/7cb3c7f2-f85c-4f1f-bdbf-1bf8f00d96dd" />
+<img width="400" height="600" alt="WhatsApp Image 2026-12-01 at 10 07 29 AM" src="https://github.com/user-attachments/assets/7cb3c7f2-f85c-4f1f-bdbf-1bf8f00d96dd" />
 
 ### 2. 1-Click AI Bill Scanning (Human-in-the-Loop)
 - Shopkeepers can scan or upload a purchase bill to extract items automatically instead of typing everything manually.
