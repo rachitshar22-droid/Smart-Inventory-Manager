@@ -7,6 +7,7 @@ https://github.com/user-attachments/assets/a09834d9-382d-4f63-a5bd-edefb4a6469d
 
 
 **Live App:** [Click here to open](https://smart-inventory-manager-theta.vercel.app/)
+
 >**Demo Login (Pre-loaded with sample stock and loan data):**
 >-**Username:** `demo@123`
 >-**Password:** `Password@123`
