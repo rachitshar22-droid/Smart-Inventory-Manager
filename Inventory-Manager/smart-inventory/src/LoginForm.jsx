@@ -211,17 +211,8 @@ export default function LoginForm() {
   return (
         <div className="min-h-screen lg:h-screen w-full bg-white text-slate-900 font-sans relative overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row items-center lg:items-stretch justify-center lg:justify-between px-5 sm:px-6 lg:p-0 pt-8 pb-6 gap-6 lg:gap-0 select-none">
 
-            {/* Left Column: Mobile Header (untouched) + Desktop Brand & Preview Panel */}
-            <div className="relative z-10 w-full lg:w-[54%] xl:w-[56%] lg:h-full lg:bg-slate-50 lg:border-r lg:border-slate-200/80 flex flex-col justify-center lg:justify-between py-1 lg:px-12 xl:px-16 lg:py-9 overflow-hidden">
-
-                {/* Subtle Dot Grid (Desktop only) */}
-                <div
-                    className="hidden lg:block absolute inset-0 opacity-45 pointer-events-none"
-                    style={{
-                        backgroundImage: "radial-gradient(#cbd5e1 1px, transparent 1px)",
-                        backgroundSize: "22px 22px"
-                    }}
-                ></div>
+            {/* Left Column: Mobile Header (untouched) + Minimal Desktop Panel */}
+            <div className="relative z-10 w-full lg:w-[60%] xl:w-[62%] lg:h-full lg:bg-slate-50/70 lg:border-r lg:border-slate-200/70 flex flex-col justify-center lg:justify-between py-1 lg:px-14 xl:px-20 lg:py-10">
 
                 {/* Mobile Header — 100% Untouched */}
                 <div className="flex lg:hidden flex-col items-center text-center">
@@ -239,167 +230,75 @@ export default function LoginForm() {
                     </div>
                 </div>
 
-                {/* Desktop Top Brand Bar */}
-                <div className="hidden lg:flex relative z-10 items-center justify-between w-full">
-                    <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm shrink-0">
-                            <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                                <line x1="12" y1="22.08" x2="12" y2="12" />
-                            </svg>
-                        </div>
-                        <div>
-                            <div className="text-base font-extrabold tracking-tight leading-none text-slate-900">
-                                Smart Inventory <span className="text-blue-600">Manager</span>
-                            </div>
-                            <p className="text-[11px] text-slate-500 font-medium mt-0.5">Dukaan ka Stock + Udhar</p>
-                        </div>
+                {/* Desktop Minimal Brand */}
+                <div className="hidden lg:flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center shrink-0">
+                        <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                            <line x1="12" y1="22.08" x2="12" y2="12" />
+                        </svg>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-600 shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        Auto Alerts Active
+                    <span className="text-sm font-bold tracking-tight text-slate-900">
+                        Smart Inventory <span className="text-blue-600">Manager</span>
                     </span>
                 </div>
 
-                {/* Desktop Center Content */}
-                <div className="hidden lg:flex relative z-10 flex-col gap-6 my-auto max-w-xl">
-                    <div>
-                        <h1 className="text-3xl xl:text-4xl font-extrabold tracking-tight leading-[1.15] text-slate-900">
-                            Maal Kharab Hone Se<br />
-                            <span className="text-blue-600">Pehle Pata Chalega.</span>
+                {/* Desktop Center: Clean Image + Crisp Headline Only */}
+                <div className="hidden lg:flex flex-col gap-6 my-auto w-full max-w-lg mx-auto">
+                    <div className="w-full h-56 xl:h-64 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-white">
+                        <img
+                            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop"
+                            alt="Smart Inventory"
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <h1 className="text-2xl xl:text-3xl font-extrabold tracking-tight leading-snug text-slate-900">
+                            Maal kharab hone se pehle pata chalega.
                         </h1>
-                        <p className="text-sm text-slate-500 mt-2.5 leading-relaxed max-w-md">
-                            Kaunsa maal expire hone wala hai, kaunsa slow bik raha hai, aur kisne kitna udhar liya hai — sab ek jagah.
+                        <p className="text-sm text-slate-500 leading-relaxed">
+                            Expiry alerts, batch tracking aur dukaan ka hisaab — bina kisi jhanjhat ke.
                         </p>
                     </div>
-
-                    {/* Clean Dashboard-Matched Mini Preview Card */}
-                    <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm space-y-3.5">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-slate-900">Dukaan ka Live Overview</span>
-                            <span className="text-[11px] font-semibold text-slate-400">Daily 9:00 AM Alert</span>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-2.5">
-                            <div className="bg-slate-50 border border-slate-200/70 rounded-xl p-2.5">
-                                <p className="text-[10px] font-semibold text-slate-500">Total Stock</p>
-                                <p className="text-lg font-extrabold text-slate-900 mt-0.5 leading-none">12,840</p>
-                                <p className="text-[10px] text-emerald-600 font-semibold mt-1">Active batches</p>
-                            </div>
-                            <div className="bg-rose-50/60 border border-rose-200/70 rounded-xl p-2.5">
-                                <p className="text-[10px] font-semibold text-rose-700">Expiring Soon</p>
-                                <p className="text-lg font-extrabold text-rose-600 mt-0.5 leading-none">14</p>
-                                <p className="text-[10px] text-rose-500 font-semibold mt-1">Within 30 days</p>
-                            </div>
-                            <div className="bg-slate-50 border border-slate-200/70 rounded-xl p-2.5">
-                                <p className="text-[10px] font-semibold text-slate-500">Pending Udhar</p>
-                                <p className="text-lg font-extrabold text-slate-900 mt-0.5 leading-none">₹2,000</p>
-                                <p className="text-[10px] text-blue-600 font-semibold mt-1">1-tap WhatsApp</p>
-                            </div>
-                        </div>
-
-                        <div className="divide-y divide-slate-100 border-t border-slate-100 pt-1">
-                            <div className="flex items-center justify-between py-2">
-                                <div>
-                                    <p className="text-xs font-bold text-slate-800 leading-none">Paracetamol 500mg</p>
-                                    <p className="text-[10px] text-slate-400 mt-1">Medicine · Batch #BNo.7423 · 100 units</p>
-                                </div>
-                                <span className="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/80 text-amber-700 text-[10px] font-bold">
-                                    22d left
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between pt-2">
-                                <div>
-                                    <p className="text-xs font-bold text-slate-800 leading-none">Parle-G Family Pack</p>
-                                    <p className="text-[10px] text-slate-400 mt-1">Grocery · Batch #AB-204 · 100 units</p>
-                                </div>
-                                <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold">
-                                    In Stock
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Crisp 2x2 Feature Points */}
-                    <div className="grid grid-cols-2 gap-x-5 gap-y-3">
-                        <div className="flex items-start gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 mt-0.5 shadow-2xs">
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" /></svg>
-                            </div>
-                            <div>
-                                <h4 className="text-xs font-bold text-slate-900 leading-tight">Expire Se Pehle Alert</h4>
-                                <p className="text-[11px] text-slate-500 leading-snug mt-0.5">Maal kharab hone se pehle bech do.</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 mt-0.5 shadow-2xs">
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg>
-                            </div>
-                            <div>
-                                <h4 className="text-xs font-bold text-slate-900 leading-tight">Udhar Ka Hisaab</h4>
-                                <p className="text-[11px] text-slate-500 leading-snug mt-0.5">Kisne kitna liya, sab likha rahega.</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 mt-0.5 shadow-2xs">
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>
-                            </div>
-                            <div>
-                                <h4 className="text-xs font-bold text-slate-900 leading-tight">Aasan Hisaab</h4>
-                                <p className="text-[11px] text-slate-500 leading-snug mt-0.5">Bina copy-kitaab ke phone se control.</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 mt-0.5 shadow-2xs">
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-                            </div>
-                            <div>
-                                <h4 className="text-xs font-bold text-slate-900 leading-tight">Stock Smart Rakho</h4>
-                                <p className="text-[11px] text-slate-500 leading-snug mt-0.5">Dukaan ka maal lean aur profit zyada.</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
-                {/* Desktop Footer */}
-                <div className="hidden lg:flex relative z-10 text-[11px] text-slate-400 items-center gap-4 font-medium">
-                    <span>● Stock Alert On Hai</span>
-                    <span>● Expire Se Pehle Yaad Dilayega</span>
-                </div>
+                {/* Empty Spacer to keep center balanced with clean whitespace */}
+                <div className="hidden lg:block h-4"></div>
             </div>
 
-            {/* Right Column: Auth Form Area */}
-            <div className="relative z-20 w-full max-w-md mx-auto lg:max-w-none lg:mx-0 lg:flex-1 lg:h-full lg:bg-white lg:flex lg:items-center lg:justify-center lg:px-10 xl:px-14 lg:overflow-y-auto">
+            {/* Right Column: Clean Auth Form Area */}
+            <div className="relative z-20 w-full max-w-md mx-auto lg:max-w-none lg:mx-0 lg:w-[40%] xl:w-[38%] lg:h-full lg:bg-white lg:flex lg:items-center lg:justify-center lg:px-10 xl:px-14 lg:overflow-y-auto">
                 {isForgotView ? (
-                    <div className="w-full lg:max-w-95">
+                    <div className="w-full lg:max-w-85">
                         <ForgotPassword onBack={() => setIsForgotView(false)} />
                     </div>
                 ) : (
-                    <div key={formKey} className="w-full lg:max-w-95 bg-white text-slate-900 rounded-none p-0 shadow-none border-0 flex flex-col justify-between">
-
+                    <div key={formKey} className="w-full lg:max-w-85 bg-white text-slate-900 rounded-none p-0 shadow-none border-0 flex flex-col justify-between">
                         <div>
                             {isLoginView ? (
                                 <>
-                                    <div className="text-center lg:text-left mb-5 lg:mb-6">
-                                        <h2 className="text-xl lg:text-2xl font-extrabold tracking-tight text-slate-900">Welcome Back!</h2>
-                                        <p className="text-xs lg:text-sm text-slate-500 font-medium mt-0.5 lg:mt-1">Sign in to access your inventory dashboard</p>
+                                    <div className="text-center lg:text-left mb-5 lg:mb-7">
+                                        <h2 className="text-xl lg:text-2xl font-extrabold tracking-tight text-slate-900">Welcome back</h2>
+                                        <p className="text-xs lg:text-sm text-slate-500 font-medium mt-1">Sign in to access your inventory dashboard</p>
                                     </div>
 
                                     <form key={`login-${formKey}`} onSubmit={handleLogin} autoComplete="off" className="space-y-4">
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
+                                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
                                             <input
                                                 type="text"
                                                 placeholder="Enter your username"
                                                 value={loginUsername}
                                                 onChange={(e) => setLoginUsername(e.target.value)}
                                                 autoComplete="off"
-                                                className="w-full px-3.5 py-3 lg:py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-base lg:text-sm text-slate-800 font-medium focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 focus:bg-white transition-all"
+                                                className="w-full px-3.5 py-3 lg:py-2.5 bg-slate-50 lg:bg-white border border-slate-200 rounded-xl text-base lg:text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-all"
                                             />
                                         </div>
+
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
                                             <div className="relative">
                                                 <input
                                                     type={showPassword ? "text" : "password"}
@@ -407,7 +306,7 @@ export default function LoginForm() {
                                                     value={loginPassword}
                                                     onChange={(e) => setLoginPassword(e.target.value)}
                                                     autoComplete="new-password"
-                                                    className="w-full px-3.5 py-3 lg:py-2.5 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-base lg:text-sm text-slate-800 font-medium focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 focus:bg-white transition-all"
+                                                    className="w-full px-3.5 py-3 lg:py-2.5 pr-11 bg-slate-50 lg:bg-white border border-slate-200 rounded-xl text-base lg:text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-all"
                                                 />
                                                 <button
                                                     type="button"
@@ -425,27 +324,27 @@ export default function LoginForm() {
                                         </div>
 
                                         <div className="flex items-center justify-between text-xs pt-0.5">
-                                            <label className="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+                                            <label className="flex items-center gap-2 font-medium text-slate-600 cursor-pointer">
                                                 <input type="checkbox" className="w-4 h-4 rounded accent-slate-900" />
                                                 Remember me
                                             </label>
                                             <span
                                                 onClick={() => setIsForgotView(true)}
-                                                className="text-blue-600 font-bold hover:underline cursor-pointer"
+                                                className="text-blue-600 font-semibold hover:underline cursor-pointer"
                                             >
                                                 Forgot password?
                                             </span>
                                         </div>
 
-                                        <button type="submit" disabled={isLogin} className="w-full py-3.5 lg:py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer mt-2 disabled:opacity-50">
+                                        <button type="submit" disabled={isLogin} className="w-full py-3.5 lg:py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer mt-2 disabled:opacity-50">
                                             <span>{isLogin ? "Logging in..." : "Secure Login"}</span><span>→</span>
                                         </button>
                                     </form>
 
                                     <div className="mt-5 lg:mt-6 text-center">
-                                        <p className="text-xs lg:text-sm text-slate-600 font-medium">
-                                            Don't have an account?{" "}
-                                            <span onClick={switchToSignup} className="text-blue-600 font-extrabold hover:underline cursor-pointer">
+                                        <p className="text-xs lg:text-sm text-slate-500 font-medium">
+                                            Don&apos;t have an account?{" "}
+                                            <span onClick={switchToSignup} className="text-slate-900 font-bold hover:underline cursor-pointer">
                                                 Sign up
                                             </span>
                                         </p>
@@ -453,30 +352,38 @@ export default function LoginForm() {
                                 </>
                             ) : (
                                 <>
-                                    <div className="text-center lg:text-left mb-4 lg:mb-5">
-                                        <h2 className="text-xl lg:text-2xl font-extrabold tracking-tight text-slate-900">Create Account</h2>
-                                        <p className="text-xs lg:text-sm text-slate-500 font-medium mt-0.5">Join to manage your inventory smarter</p>
+                                    <div className="text-center lg:text-left mb-4 lg:mb-6">
+                                        <h2 className="text-xl lg:text-2xl font-extrabold tracking-tight text-slate-900">Create account</h2>
+                                        <p className="text-xs lg:text-sm text-slate-500 font-medium mt-1">Join to manage your inventory smarter</p>
                                     </div>
 
                                     <form key={`signup-${formKey}`} onSubmit={handleSignup} autoComplete="off" className="space-y-3">
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                                            <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
                                             <input
-                                                type="text" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off"
-                                                className="w-full px-3.5 py-2.5 lg:py-2 bg-slate-50 border border-slate-200 rounded-xl text-base lg:text-sm text-slate-800 font-medium focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 focus:bg-white transition-all"
+                                                type="text"
+                                                placeholder="John Doe"
+                                                value={name}
+                                                onChange={(e) => setName(e.target.value)}
+                                                autoComplete="off"
+                                                className="w-full px-3.5 py-2.5 lg:py-2 bg-slate-50 lg:bg-white border border-slate-200 rounded-xl text-base lg:text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-all"
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1">Username</label>
+                                            <label className="block text-xs font-semibold text-slate-700 mb-1">Username</label>
                                             <input
-                                                type="text" placeholder="johndoe123" value={signupUsername} onChange={(e) => setSignupUsername(e.target.value)} autoComplete="off"
-                                                className="w-full px-3.5 py-2.5 lg:py-2 bg-slate-50 border border-slate-200 rounded-xl text-base lg:text-sm text-slate-800 font-medium focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 focus:bg-white transition-all"
+                                                type="text"
+                                                placeholder="johndoe123"
+                                                value={signupUsername}
+                                                onChange={(e) => setSignupUsername(e.target.value)}
+                                                autoComplete="off"
+                                                className="w-full px-3.5 py-2.5 lg:py-2 bg-slate-50 lg:bg-white border border-slate-200 rounded-xl text-base lg:text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-all"
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                                            <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
                                             <div className="relative">
                                                 <input
                                                     type={showPassword ? "text" : "password"}
@@ -485,10 +392,10 @@ export default function LoginForm() {
                                                     onChange={handleSignupPasswordChange}
                                                     onBlur={handleSignupPasswordBlur}
                                                     autoComplete="new-password"
-                                                    className={`w-full px-3.5 py-2.5 lg:py-2 pr-11 bg-slate-50 border rounded-xl text-base lg:text-sm text-slate-800 font-medium focus:outline-none focus:bg-white transition-all ${
+                                                    className={`w-full px-3.5 py-2.5 lg:py-2 pr-11 bg-slate-50 lg:bg-white border rounded-xl text-base lg:text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none transition-all ${
                                                         passwordError
                                                             ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-100"
-                                                            : "border-slate-200 focus:border-slate-900 focus:ring-2 focus:ring-slate-200"
+                                                            : "border-slate-200 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
                                                     }`}
                                                 />
                                                 <button
@@ -512,18 +419,22 @@ export default function LoginForm() {
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                                            <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
                                             <div className="flex gap-2">
                                                 <input
-                                                    type="email" placeholder="john@example.com" value={email} onChange={(e) => setEmail(e.target.value)}
-                                                    disabled={isOtpSent} autoComplete="off"
-                                                    className="w-2/3 px-3.5 py-2.5 lg:py-2 bg-slate-50 border border-slate-200 rounded-xl text-base lg:text-sm text-slate-800 font-medium focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 focus:bg-white transition-all disabled:opacity-50"
+                                                    type="email"
+                                                    placeholder="john@example.com"
+                                                    value={email}
+                                                    onChange={(e) => setEmail(e.target.value)}
+                                                    disabled={isOtpSent}
+                                                    autoComplete="off"
+                                                    className="w-2/3 px-3.5 py-2.5 lg:py-2 bg-slate-50 lg:bg-white border border-slate-200 rounded-xl text-base lg:text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-all disabled:opacity-50"
                                                 />
                                                 <button
                                                     type="button"
                                                     onClick={handleGetOtp}
                                                     disabled={isSendingOtp}
-                                                    className="w-1/3 py-2.5 lg:py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs rounded-xl border border-slate-200 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+                                                    className="w-1/3 py-2.5 lg:py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs rounded-xl border border-slate-200 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
                                                 >
                                                     {isSendingOtp ? "Sending..." : (isOtpSent ? "Resend" : "Send OTP")}
                                                 </button>
@@ -533,14 +444,18 @@ export default function LoginForm() {
                                         {isOtpSent && (
                                             <>
                                                 <div>
-                                                    <label className="block text-xs font-bold text-slate-700 mb-1 mt-2">Verify OTP</label>
+                                                    <label className="block text-xs font-semibold text-slate-700 mb-1 mt-2">Verify OTP</label>
                                                     <input
-                                                        type="text" placeholder="Enter 6-digit OTP" value={otp} onChange={(e) => setOtp(e.target.value)} autoComplete="off"
-                                                        className="w-full px-3.5 py-2.5 lg:py-2 bg-slate-50 border border-slate-200 rounded-xl text-base lg:text-sm text-slate-800 font-bold tracking-widest focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 focus:bg-white transition-all"
+                                                        type="text"
+                                                        placeholder="Enter 6-digit OTP"
+                                                        value={otp}
+                                                        onChange={(e) => setOtp(e.target.value)}
+                                                        autoComplete="off"
+                                                        className="w-full px-3.5 py-2.5 lg:py-2 bg-slate-50 lg:bg-white border border-slate-200 rounded-xl text-base lg:text-sm text-slate-900 font-bold tracking-widest focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-all"
                                                     />
                                                 </div>
 
-                                                <button type="submit" disabled={isSignUp} className="w-full py-3.5 lg:py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition-all cursor-pointer mt-2 disabled:opacity-50">
+                                                <button type="submit" disabled={isSignUp} className="w-full py-3.5 lg:py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl shadow-xs transition-all cursor-pointer mt-2 disabled:opacity-50">
                                                     {isSignUp ? "Creating..." : "Create Account →"}
                                                 </button>
                                             </>
@@ -548,9 +463,9 @@ export default function LoginForm() {
                                     </form>
 
                                     <div className="mt-4 lg:mt-5 text-center">
-                                        <p className="text-xs lg:text-sm text-slate-600 font-medium">
+                                        <p className="text-xs lg:text-sm text-slate-500 font-medium">
                                             Already have an account?{" "}
-                                            <span onClick={switchToLogin} className="text-blue-600 font-extrabold hover:underline cursor-pointer">
+                                            <span onClick={switchToLogin} className="text-slate-900 font-bold hover:underline cursor-pointer">
                                                 Login
                                             </span>
                                         </p>
