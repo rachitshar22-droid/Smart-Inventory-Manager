@@ -372,11 +372,11 @@ export default function LoginForm() {
             {/* Right Column: Auth Form Area */}
             <div className="relative z-20 w-full max-w-md mx-auto lg:max-w-none lg:mx-0 lg:flex-1 lg:h-full lg:bg-white lg:flex lg:items-center lg:justify-center lg:px-10 xl:px-14 lg:overflow-y-auto">
                 {isForgotView ? (
-                    <div className="w-full lg:max-w-[380px]">
+                    <div className="w-full lg:max-w-95">
                         <ForgotPassword onBack={() => setIsForgotView(false)} />
                     </div>
                 ) : (
-                    <div key={formKey} className="w-full lg:max-w-[380px] bg-white text-slate-900 rounded-none p-0 shadow-none border-0 flex flex-col justify-between">
+                    <div key={formKey} className="w-full lg:max-w-95 bg-white text-slate-900 rounded-none p-0 shadow-none border-0 flex flex-col justify-between">
 
                         <div>
                             {isLoginView ? (
