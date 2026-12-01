@@ -26,6 +26,7 @@ This is not a tutorial clone. It solves two real problems small shopkeepers deal
 ### 3. Udhar (Credit) Recovery — 1-Click WhatsApp Reminder
 - Keeps pending customer balances in one place with a 1-click WhatsApp payment reminder.
 - **Why it is manual, not automated:** Local retail runs on personal relationships. Sending automated messages to regular customers can hurt trust. Keeping it 1-click leaves full control with the shopkeeper on *who* gets reminded and *when*.
+<img width="400" height="700" alt="WhatsApp Image 2026-12-01 at 10 17 17 AM" src="https://github.com/user-attachments/assets/af7d1da4-d4cc-420c-ab24-20a87c1468da" />
 
 ---
 
