@@ -1,5 +1,11 @@
 # Smart Inventory Manager
 
+
+
+https://github.com/user-attachments/assets/a09834d9-382d-4f63-a5bd-edefb4a6469d
+
+
+
 **Live App:** [Click here to open](https://smart-inventory-manager-theta.vercel.app/)
 
 A multi-tenant inventory and credit (udhar) management web app built for local retail shops.
